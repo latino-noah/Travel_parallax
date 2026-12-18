@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Done — Bucket</title>
+  <meta name="description" content="Photos of everything I have ticked off my bucket list.">
+  <meta name="theme-color" content="#071a2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bucket.css">
+</head>
+<body>
+  <a class="skip-link" href="#done">Skip to content</a>
+  <header class="nav">
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#list">My List</a>
+      <a href="index.html#suggestions">Suggestions</a>
+      <a href="index.html#add">Add your own</a>
+      <a href="done.html" aria-current="page">Done</a>
+    </nav>
+  </header>
+
+  <main class="section done" id="done">
+    <div class="wrap">
+      <div class="bl-head">
+        <h1 class="heading">What I've done</h1>
+        <p class="bl-lead" id="done-count"></p>
+      </div>
+      <div class="done__photos" id="done-photos"></div>
+      <div class="bl-empty" id="done-empty" hidden>
+        <p class="bl-empty__title">Nothing here yet.</p>
+        <p class="bl-empty__text">Tick something off your list and its photo will appear on this page.</p>
+        <a class="bl-btn" href="index.html#list">Go to my list</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/bucket-store.js" defer></script>
+  <script src="js/done.js" defer></script>
+</body>
+</html>

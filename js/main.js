@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Travel — hero layout, intro and scroll choreography
+   Bucket — hero layout, intro and scroll choreography
    ========================================================================== */
 (() => {
   "use strict";
@@ -26,7 +26,7 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* ------------------------------------------------------------------------
-     Hero layout: size TRAVEL to the viewport and seat it on the summit
+     Hero layout: size the headline to the viewport and seat it on the summit
      ------------------------------------------------------------------------ */
   const probe = document.createElement("i");
   probe.className = "baseline-probe";
@@ -49,7 +49,7 @@
 
     // 2. Cap height of the rendered word.
     canvas.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
-    const capH = canvas.measureText("TRAVEL").actualBoundingBoxAscent || size * 0.72;
+    const capH = canvas.measureText(title.getAttribute("aria-label").toUpperCase()).actualBoundingBoxAscent || size * 0.72;
 
     // 3. Summit position under object-fit: cover, centred.
     const scale = Math.max(vw / IMG_W, vh / IMG_H);
@@ -188,28 +188,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Destinations carousel
-     ------------------------------------------------------------------------ */
-  const destTrack = document.querySelector(".dest__track");
-  const [prevBtn, nextBtn] = document.querySelectorAll(".dest__nav .arrow");
-
-  function updateDestArrows() {
-    const maxScroll = destTrack.scrollWidth - destTrack.clientWidth;
-    prevBtn.disabled = destTrack.scrollLeft < 4;
-    nextBtn.disabled = destTrack.scrollLeft > maxScroll - 4;
-  }
-  [prevBtn, nextBtn].forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const card = destTrack.querySelector(".dest__card");
-      const step = card.offsetWidth + parseFloat(getComputedStyle(destTrack).columnGap || 16);
-      destTrack.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: reduceMotion ? "auto" : "smooth" });
-    });
-  });
-  destTrack.addEventListener("scroll", updateDestArrows, { passive: true });
-  window.addEventListener("resize", updateDestArrows);
-  updateDestArrows();
-
-  /* ------------------------------------------------------------------------
      No GSAP or reduced motion: static, fully visible page
      ------------------------------------------------------------------------ */
   if (!hasGsap || reduceMotion) {
@@ -226,7 +204,7 @@
      ------------------------------------------------------------------------ */
   if (typeof window.Lenis !== "undefined") {
     lenis = new Lenis({ duration: 1.25, easing: (t) => 1 - Math.pow(1 - t, 4) });
-    window.__lenis = lenis; // the trail finder pauses scrolling while it hands off to your-hike/
+    window.__lenis = lenis; // js/bucket.js pauses scrolling while a dialog is open
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -235,7 +213,7 @@
   loader.done.then(() => {
     if (lenis) lenis.start();
     ScrollTrigger.refresh();
-    // Coming back from your-hike/ (#plan): land on the trail finder, pinned hero spacing included.
+    // Deep links (#list, #suggestions): land there, pinned hero spacing included.
     const target = location.hash.length > 1 && document.querySelector(location.hash);
     if (target) {
       if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
@@ -313,53 +291,6 @@
     .to(".hero__ui", { opacity: 0, y: () => -vh() * 0.04, duration: 0.25 }, 0)
     // dusk settles over the scene and hands off to the next section
     .to(".hero__fade", { opacity: 1, duration: 0.55, ease: "power1.inOut" }, 0.45);
-
-  /* ------------------------------------------------------------------------
-     Section reveals
-     ------------------------------------------------------------------------ */
-  const fades = gsap.utils.toArray("[data-fade]");
-  gsap.set(fades, { y: 40, opacity: 0 });
-  ScrollTrigger.batch(fades, {
-    start: "top 88%",
-    once: true,
-    onEnter: (batch) =>
-      gsap.to(batch, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", stagger: 0.09, overwrite: true }),
-  });
-
-  // statement: words light up as you read
-  document.querySelectorAll("[data-lines]").forEach((el) => {
-    const text = el.textContent.trim();
-    el.innerHTML = `<span class="sr-only">${text}</span>` +
-      text.split(/\s+/).map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
-    gsap.fromTo(el.querySelectorAll(".w"),
-      { opacity: 0.16 },
-      {
-        opacity: 1, ease: "none", stagger: 0.1,
-        scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 45%", scrub: true },
-      });
-  });
-
-  // counters
-  document.querySelectorAll("[data-count]").forEach((el) => {
-    const end = Number(el.dataset.count);
-    const obj = { v: 0 };
-    ScrollTrigger.create({
-      trigger: el, start: "top 90%", once: true,
-      onEnter: () => gsap.to(obj, {
-        v: end, duration: 2, ease: "expo.out",
-        onUpdate: () => { el.textContent = Math.round(obj.v).toLocaleString("en-US"); },
-      }),
-    });
-  });
-
-  // trail finder banner: slow photographic drift
-  gsap.fromTo(".book__media",
-    { yPercent: -8, scale: 1.08 },
-    {
-      yPercent: 8, scale: 1, ease: "none",
-      scrollTrigger: { trigger: ".book", start: "top bottom", end: "bottom top", scrub: true },
-    });
-
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 })();

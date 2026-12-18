@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Travel — Guided Hiking Holidays</title>
-  <meta name="description" content="Guided hiking holidays on the world's most beautiful trails, from Mount Fuji to the Dolomites.">
+  <title>Bucket — Your bucket list</title>
+  <meta name="description" content="Make your own bucket list: add what you want to do, pick from suggestions and tick off what you have done.">
   <meta name="theme-color" content="#071a2e">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +17,12 @@
   <link rel="preload" as="image" href="assets/img/mountain-1440.webp?v=3" imagesrcset="assets/img/mountain-1440.webp?v=3 1440w, assets/img/mountain-2560.webp?v=3 2560w" imagesizes="100vw">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bucket.css">
   <script>
     // Show the welcome loader and hide intro elements until main.js takes over;
-    // never leave either in place if it doesn't. Visitors returning to the trail finder (#plan) skip the loader.
+    // never leave either in place if it doesn't.
     (function (root) {
-      if (location.hash !== "#plan") root.classList.add("js-loader", "is-loading");
+      if (!location.hash) root.classList.add("js-loader", "is-loading"); // links from done.html skip the loader
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("js-anim");
       setTimeout(function () { root.classList.remove("js-loader", "is-loading", "js-anim"); }, 9000);
     })(document.documentElement);
@@ -58,14 +59,14 @@
     </div>
   </div>
 
-  <a class="skip-link" href="#about">Skip to content</a>
+  <a class="skip-link" href="#list">Skip to content</a>
 
   <header class="nav" data-reveal>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#trips">Our Trips</a>
-      <a href="#destinations">Destinations</a>
-      <a href="#hikes">Hiking Spots</a>
+      <a href="#list">My List</a>
+      <a href="#suggestions">Suggestions</a>
+      <a href="#add" data-add>Add your own</a>
+      <a href="done.html">Done</a>
     </nav>
     <div class="nav__contact">
       <a href="tel:+31611806006">+31 6 11806006</a>
@@ -74,7 +75,7 @@
   </header>
 
   <main>
-    <!-- HERO — stacking: sky (1) → TRAVEL (2) → mountain (3) → UI (4) -->
+    <!-- HERO — stacking: sky (1) → BUCKET (2) → mountain (3) → UI (4) -->
     <section class="hero" aria-label="Introduction">
       <div class="hero__stage">
         <div class="hero__layer hero__sky">
@@ -84,8 +85,8 @@
             sizes="100vw" alt="" fetchpriority="high" decoding="async">
         </div>
 
-        <h1 class="hero__title" aria-label="Travel">
-          <span class="hero__title-inner" aria-hidden="true"><span>T</span><span>R</span><span>A</span><span>V</span><span>E</span><span>L</span></span>
+        <h1 class="hero__title" aria-label="Bucket">
+          <span class="hero__title-inner" aria-hidden="true"><span>B</span><span>U</span><span>C</span><span>K</span><span>E</span><span>T</span></span>
         </h1>
 
         <div class="hero__layer hero__mountain">
@@ -106,13 +107,13 @@
           </div>
 
           <div class="cta" data-reveal>
-            <a href="#plan" class="cta__pill">Find your Hike</a>
-            <a href="#plan" class="cta__arrow" aria-label="Find your hike">
+            <a href="#suggestions" class="cta__pill">Find your Hike</a>
+            <a href="#suggestions" class="cta__arrow" aria-label="Find your hike">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
           </div>
 
-          <a href="#about" class="scroll" data-reveal>
+          <a href="#list" class="scroll" data-reveal>
             <span class="scroll__line" aria-hidden="true"></span>
             <span class="scroll__label">
               <svg class="scroll__chevrons" viewBox="0 0 12 16" aria-hidden="true"><path d="M2 2l4 4 4-4M2 8l4 4 4-4"/></svg>
@@ -124,394 +125,130 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section about" id="about">
+    <!-- MY LIST — rendered by js/bucket.js -->
+    <section class="section list" id="list" aria-labelledby="list-title">
       <div class="wrap">
-        <p class="statement" data-lines>
-          We walk where the roads run out. Small groups, local guides and mountain huts with a view worth every single step.
-        </p>
-        <div class="about__grid">
-          <p data-fade>Founded by mountain guides and lifelong hikers, we organise guided hiking holidays on five continents. We take care of the routes, permits, huts and luggage — you bring your boots and your curiosity.</p>
-          <dl class="stats">
-            <div data-fade><dt>Guided trails</dt><dd><span data-count="140">0</span>+</dd></div>
-            <div data-fade><dt>Countries</dt><dd><span data-count="22">0</span></dd></div>
-            <div data-fade><dt>Hikers a year</dt><dd><span data-count="6400">0</span></dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRIPS -->
-    <section class="section fleet" id="trips">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 class="heading" data-fade>A trail for every kind of hiker</h2>
-        </div>
-        <ol class="fleet__list">
-          <li class="fleet__row" data-fade>
-            <span class="fleet__idx">A</span>
-            <span class="fleet__name">Day hikes</span>
-            <span class="fleet__meta"><b>4–7 h</b> on the trail</span>
-            <span class="fleet__meta"><b>Easy</b> to moderate</span>
-            <span class="fleet__meta"><b>Back</b> at your hotel each night</span>
-          </li>
-          <li class="fleet__row" data-fade>
-            <span class="fleet__idx">B</span>
-            <span class="fleet__name">Hut-to-hut treks</span>
-            <span class="fleet__meta"><b>4–12</b> days</span>
-            <span class="fleet__meta"><b>Moderate</b></span>
-            <span class="fleet__meta"><b>Luggage</b> sent ahead</span>
-          </li>
-          <li class="fleet__row" data-fade>
-            <span class="fleet__idx">C</span>
-            <span class="fleet__name">Summit climbs</span>
-            <span class="fleet__meta"><b>3–9</b> days</span>
-            <span class="fleet__meta"><b>Challenging</b></span>
-            <span class="fleet__meta"><b>Altitude</b> acclimatisation</span>
-          </li>
-          <li class="fleet__row" data-fade>
-            <span class="fleet__idx">D</span>
-            <span class="fleet__name">Expedition treks</span>
-            <span class="fleet__meta"><b>12–20</b> days</span>
-            <span class="fleet__meta"><b>Demanding</b></span>
-            <span class="fleet__meta"><b>Full</b> camp crew</span>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ADVANTAGES -->
-    <section class="section advantages" id="advantages">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 class="heading" data-fade>Every step taken care of</h2>
-        </div>
-        <ul class="adv">
-          <li data-fade>
-            <span class="adv__num">01</span>
-            <h3>Certified mountain guides</h3>
-            <p>Every group is led by a qualified local guide who knows the trail, the weather and the best place for lunch.</p>
-          </li>
-          <li data-fade>
-            <span class="adv__num">02</span>
-            <h3>Small groups, twelve at most</h3>
-            <p>Enough company to share the view, few enough that the trail still feels like your own.</p>
-          </li>
-          <li data-fade>
-            <span class="adv__num">03</span>
-            <h3>Your luggage goes ahead</h3>
-            <p>Carry only a daypack. Your bags are waiting for you at the next hut or hotel.</p>
-          </li>
-          <li data-fade>
-            <span class="adv__num">04</span>
-            <h3>Weather-smart planning</h3>
-            <p>We check the forecast every day and adjust the route, so you walk the high passes on the clearest days.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- FIND YOUR NEXT ADVENTURE — seven-question trail finder (rendered by js/hike-finder.js) -->
-    <section class="book" id="plan" aria-labelledby="finder-title">
-      <div class="book__media" aria-hidden="true">
-        <img
-          src="assets/img/summit-1440.webp"
-          srcset="assets/img/summit-1440.webp 1440w, assets/img/summit-2560.webp 2560w"
-          sizes="100vw" alt="" loading="lazy" decoding="async">
-      </div>
-      <div class="finder-wrap wrap">
-        <header class="finder-head">
-          <h2 class="finder-head__title" id="finder-title" data-fade>Find your next adventure</h2>
-          <p class="finder-head__lead" data-fade>Every journey is different. Tell us what inspires you, and we'll find the perfect trail for you.</p>
-        </header>
-
-        <div class="finder" id="hike-finder" data-fade>
-          <div class="finder__bar">
-            <p class="finder__count" aria-live="polite"><b>01</b> / 06</p>
-            <span class="finder__progress" aria-hidden="true"><span></span></span>
-            <button type="button" class="finder__restart" hidden>Start over</button>
-          </div>
-          <div class="finder__stage"></div>
-          <div class="finder__nav">
-            <button type="button" class="finder__back">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-              Back
-            </button>
-            <button type="button" class="finder__next">
-              Next
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-          <noscript><p class="finder__noscript">The trail finder needs JavaScript. Email us at <a href="mailto:noahda.c@outlook.com">noahda.c@outlook.com</a> and we'll suggest a hike.</p></noscript>
-        </div>
-      </div>
-    </section>
-
-    <!-- DESTINATIONS — horizontal carousel -->
-    <section class="dest" id="destinations" aria-labelledby="dest-title">
-      <div class="wrap dest__head">
-        <div>
-          <h2 class="heading" id="dest-title" data-fade>Top destinations</h2>
-          <p class="dest__sub" data-fade>From volcanic summits to glacier valleys.</p>
-        </div>
-        <div class="dest__nav" data-fade>
-          <button type="button" class="arrow" data-dir="-1" aria-label="Previous destinations">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          </button>
-          <button type="button" class="arrow" data-dir="1" aria-label="Next destinations">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <div class="bl-head">
+          <h2 class="heading" id="list-title" tabindex="-1">My bucket list</h2>
+          <button class="bl-btn bl-btn--solid" type="button" data-add>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your own
           </button>
         </div>
-      </div>
-      <ul class="dest__track" aria-label="Destinations" data-fade>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/fuji-blossom-900.webp" alt="Mount Fuji behind cherry blossom" loading="lazy" style="--x: 50%; --y: 50%">
-            <span class="dest__country">Japan</span>
-            <span class="dest__name">Mount Fuji</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/dolomites-900.webp" alt="Lago di Braies below Dolomite peaks" loading="lazy" style="--x: 50%; --y: 40%">
-            <span class="dest__country">Italy</span>
-            <span class="dest__name">Dolomites</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/matterhorn-900.webp" alt="The Matterhorn above pine forest" loading="lazy" style="--x: 50%; --y: 35%">
-            <span class="dest__country">Switzerland</span>
-            <span class="dest__name">Matterhorn</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/paine-900.webp" alt="Torres del Paine at sunrise" loading="lazy" style="--x: 40%; --y: 50%">
-            <span class="dest__country">Chile</span>
-            <span class="dest__name">Torres del Paine</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/kili-900.webp" alt="Kilimanjaro rising above the clouds" loading="lazy" style="--x: 45%; --y: 50%">
-            <span class="dest__country">Tanzania</span>
-            <span class="dest__name">Kilimanjaro</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/machu-900.webp" alt="Machu Picchu below Huayna Picchu" loading="lazy" style="--x: 52%; --y: 50%">
-            <span class="dest__country">Peru</span>
-            <span class="dest__name">Machu Picchu</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/everest-900.webp" alt="Ama Dablam above the trail to Everest Base Camp" loading="lazy" style="--x: 72%; --y: 50%">
-            <span class="dest__country">Nepal</span>
-            <span class="dest__name">Everest Base Camp</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/blanc-900.webp" alt="Mont Blanc reflected in an alpine lake" loading="lazy" style="--x: 38%; --y: 50%">
-            <span class="dest__country">France · Italy · Switzerland</span>
-            <span class="dest__name">Tour du Mont Blanc</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/iceland-900.webp" alt="Colourful rhyolite hills of Landmannalaugar" loading="lazy" style="--x: 50%; --y: 50%">
-            <span class="dest__country">Iceland</span>
-            <span class="dest__name">Landmannalaugar</span>
-          </a>
-        </li>
-        <li class="dest__card">
-          <a href="#plan">
-            <img src="assets/img/dest/trail-900.webp" alt="Stone path through a mountain forest" loading="lazy" style="--x: 50%; --y: 60%">
-            <span class="dest__country">Your route</span>
-            <span class="dest__name">Anywhere else</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- HIKING — featured spots, 2×2 editorial grid -->
-    <section class="hikes" id="hikes" aria-labelledby="hikes-title">
-      <div class="wrap hikes__head">
-        <h2 class="heading" id="hikes-title" data-fade>Featured hiking spots</h2>
-        <p class="hikes__intro" data-fade>Hand-picked routes on four continents, shown at the cheapest realistic price: walking them yourself with huts or camping, or with a budget local operator where a guide is required.</p>
-      </div>
-
-      <div class="hikes__grid">
-        <article class="hike" data-fade>
-          <div class="hike__body">
-            <h3 class="hike__title">Mount Fuji Sunrise Climb</h3>
-            <p class="hike__price">from <b>€160</b> <small>per person, excl. flights</small></p>
-            <ul class="hike__facts">
-              <li><span>Yoshida Trail, Japan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></li>
-              <li><span><b>Jul 20 – 21, 2027</b> (2 days, 1 night in a mountain hut)</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></li>
-              <li><span><b>Self-guided</b> · challenging, 3,776 m summit</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.7 3 5"/></svg></li>
-              <li><span>Loved by <b>260+</b> hikers</span><span class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</span></li>
-            </ul>
-            <a class="hike__cta" href="#plan">
-              Explore hike
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+        <div class="bl-bar" id="list-bar" hidden>
+          <div class="bl-filters" role="group" aria-label="Filter my list">
+            <button type="button" data-status="all" aria-pressed="true">All</button>
+            <button type="button" data-status="todo" aria-pressed="false">To do</button>
+            <button type="button" data-status="done" aria-pressed="false">Done</button>
           </div>
-          <figure class="hike__media">
-            <img src="assets/img/dest/fuji-900.webp" alt="Mount Fuji seen across Lake Kawaguchi" loading="lazy" style="--x: 52%; --y: 60%">
-          </figure>
-        </article>
-        <article class="hike" data-fade>
-          <div class="hike__body">
-            <h3 class="hike__title">Alta Via 1 in the Dolomites</h3>
-            <p class="hike__price">from <b>€780</b> <small>per person, excl. flights</small></p>
-            <ul class="hike__facts">
-              <li><span>Lago di Braies to Belluno, Italy</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></li>
-              <li><span><b>Jun 26 – Jul 6, 2027</b> (11 days, 10 nights)</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></li>
-              <li><span><b>Self-guided</b>, mountain huts · moderate, 12 km a day</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.7 3 5"/></svg></li>
-              <li><span>Loved by <b>310+</b> hikers</span><span class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</span></li>
-            </ul>
-            <a class="hike__cta" href="#plan">
-              Explore hike
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+          <div class="bl-progress">
+            <span id="progress-text"></span>
+            <span class="bl-progress__track" aria-hidden="true"><span id="progress-fill"></span></span>
           </div>
-          <figure class="hike__media">
-            <img src="assets/img/summit-1440.webp" alt="Sunlit Dolomite peak above snowfields" loading="lazy" style="--x: 50%; --y: 55%; --z: 1.35">
-          </figure>
-        </article>
-        <article class="hike" data-fade>
-          <div class="hike__body">
-            <h3 class="hike__title">W Trek in Torres del Paine</h3>
-            <p class="hike__price">from <b>€390</b> <small>per person, excl. flights</small></p>
-            <ul class="hike__facts">
-              <li><span>Patagonia, Chile</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></li>
-              <li><span><b>Dec 3 – 7, 2026</b> (5 days, 4 nights camping)</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></li>
-              <li><span><b>Self-guided</b> · moderate, 16 km a day</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.7 3 5"/></svg></li>
-              <li><span>Loved by <b>180+</b> hikers</span><span class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</span></li>
-            </ul>
-            <a class="hike__cta" href="#plan">
-              Explore hike
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <figure class="hike__media">
-            <img src="assets/img/dest/paine-900.webp" alt="The granite towers of Torres del Paine at sunrise" loading="lazy" style="--x: 40%; --y: 50%">
-          </figure>
-        </article>
-        <article class="hike" data-fade>
-          <div class="hike__body">
-            <h3 class="hike__title">Kilimanjaro via the Machame Route</h3>
-            <p class="hike__price">from <b>€1,750</b> <small>per person, excl. flights</small></p>
-            <ul class="hike__facts">
-              <li><span>Moshi, Tanzania</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></li>
-              <li><span><b>Feb 7 – 13, 2027</b> (7 days, 6 nights)</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></li>
-              <li><span><b>Local budget operator</b> (guide required) · demanding, 5,895 m summit</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.7 3 5"/></svg></li>
-              <li><span>Loved by <b>140+</b> hikers</span><span class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</span></li>
-            </ul>
-            <a class="hike__cta" href="#plan">
-              Explore hike
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <figure class="hike__media">
-            <img src="assets/img/dest/kili-900.webp" alt="Kilimanjaro rising above the clouds" loading="lazy" style="--x: 45%; --y: 50%">
-          </figure>
-        </article>
-      </div>
-    </section>
-
-    <!-- EXPLORE BY DESTINATION — world map with mountain destinations (js/world-map.js) -->
-    <section class="atlas" id="explore" aria-labelledby="atlas-title">
-      <div class="wrap atlas__head">
-        <h2 class="atlas__title" id="atlas-title" data-fade>Explore by destination</h2>
-        <p class="atlas__lead" data-fade>Discover breathtaking mountain destinations around the world. Explore the map and find your next adventure.</p>
-        <div class="atlas__filters" role="group" aria-label="Filter destinations by continent" data-fade>
-          <button type="button" data-filter="all" aria-pressed="true">All destinations</button>
-          <button type="button" data-filter="europe" aria-pressed="false">Europe</button>
-          <button type="button" data-filter="asia" aria-pressed="false">Asia</button>
-          <button type="button" data-filter="north-america" aria-pressed="false">North America</button>
-          <button type="button" data-filter="south-america" aria-pressed="false">South America</button>
-          <button type="button" data-filter="africa" aria-pressed="false">Africa</button>
-          <button type="button" data-filter="oceania" aria-pressed="false">Oceania</button>
+        </div>
+        <ul class="bl-grid" id="list-grid"></ul>
+        <p class="bl-none" id="list-none" hidden></p>
+        <div class="bl-empty" id="list-empty" hidden>
+          <p class="bl-empty__title">Your list is still empty.</p>
+          <p class="bl-empty__text">Pick something from the suggestions, or add the thing you have been putting off for years.</p>
+          <a class="bl-btn" href="#suggestions">See suggestions</a>
         </div>
       </div>
-      <div class="atlas__stage">
-        <div class="atlas__map" data-src="assets/world-map.svg"></div>
-        <div class="atlas__tip" role="tooltip" hidden></div>
-        <aside class="atlas__panel" hidden></aside>
-      </div>
-      <p class="wrap atlas__hint"><span class="atlas__dot" aria-hidden="true"></span>Select a marker to explore · choose a region to zoom in</p>
     </section>
 
-    <!-- CONTACT -->
-    <footer class="footer" id="contact">
+    <!-- SUGGESTIONS — data in js/suggestions.js -->
+    <section class="section sugg" id="suggestions" aria-labelledby="sugg-title">
       <div class="wrap">
-        <p class="eyebrow" data-fade>Book your hike</p>
-        <a class="footer__mail" href="mailto:noahda.c@outlook.com" data-fade>noahda.c@outlook.com</a>
+        <div class="bl-head">
+          <h2 class="heading" id="sugg-title">Suggestions</h2>
+          <p class="bl-lead">Tap the plus to put one on your list. Open a photo to see it full size.</p>
+        </div>
+        <div class="bl-filters bl-filters--cats" id="sugg-filters" role="group" aria-label="Filter suggestions"></div>
+        <ul class="sg-grid" id="sugg-grid"></ul>
+        <div class="sg-more"><button class="bl-btn" type="button" id="sugg-more">Show more</button></div>
+      </div>
+    </section>
+
+    <footer class="footer bl-footer" id="contact">
+      <div class="wrap">
         <div class="footer__bottom">
-          <a href="tel:+31611806006">+31 6 11806006</a>
-          <span>© <span id="year">2026</span> Travel. Guided hiking holidays.</span>
+          <span>© <span id="year">2026</span> Bucket. Your list is saved in this browser only.</span>
           <a href="#top" class="footer__top" data-top>Back to top ↑</a>
         </div>
         <details class="credits">
           <summary>Photo credits</summary>
-          <ul>
-            <li>Mount Fuji — <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg" rel="noopener">Romain Guy from San Francisco, USA</a>, Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a>, resized</li>
-            <li>Torres del Paine — <a href="https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg" rel="noopener">Pedro Szekely from Los Angeles, USA</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>, resized</li>
-            <li>Kilimanjaro — <a href="https://commons.wikimedia.org/wiki/File:Kilimanjaro,_Tanzania,_2024-05-22,_DD_109.jpg" rel="noopener">Diego Delso</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, resized</li>
-            <li>Mont Blanc — <a href="https://commons.wikimedia.org/wiki/File:Massif_du_Mont-Blanc_from_Lac_de_Joux_Plane_03.jpg" rel="noopener">Krzysztof Golik</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, resized</li>
-            <li>Machu Picchu — <a href="https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_37.jpg" rel="noopener">Diego Delso</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, resized</li>
-            <li>Ama Dablam — <a href="https://commons.wikimedia.org/wiki/File:Himalayas,_Cholatse,_Nepal.jpg" rel="noopener">Vyacheslav Argenberg</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, resized</li>
-            <li>Landmannalaugar — <a href="https://commons.wikimedia.org/wiki/File:Landmannalaugar_Iceland_2005_2.JPG" rel="noopener">Chris 73</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, resized</li>
-            <li>The three north faces of the Tre Cime di Lavaredo — <a href="https://commons.wikimedia.org/wiki/File:Tre_Cime_di_Lavaredo_from_Monte_Specie,_Val_Pusteria,_Trentino-Alto_Adige,_Italy,_2025_October.jpg" rel="noopener">Ximonic (Simo Räsänen)</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Forested sandstone plateau in Saxon Switzerland — <a href="https://commons.wikimedia.org/wiki/File:Nationalpark_S%C3%A4chsische_Schweiz_20260906_Schrammsteine_01.jpg" rel="noopener">NutzerAusBerlin</a>, Wikimedia Commons, CC0, resized</li>
-            <li>The Matterhorn reflected in a lake at sunset — <a href="https://commons.wikimedia.org/wiki/File:043_Matterhorn_reflecting_in_Stellisee_at_sunset_Photo_by_Giles_Laurent.jpg" rel="noopener">Giles Laurent</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Vernazza and its harbour from the coastal path — <a href="https://commons.wikimedia.org/wiki/File:Vernazza_dal_Sentiero_Azzurro.jpg" rel="noopener">СССР</a>, Wikimedia Commons, CC BY-SA 2.5 ca, resized</li>
-            <li>The Great Aletsch Glacier curving between mountains — <a href="https://commons.wikimedia.org/wiki/File:Glacier_d%27Aletsch.jpg" rel="noopener">Gzzz</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Staubbach Falls and the Lauterbrunnen valley under low cloud — <a href="https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_2012.jpg" rel="noopener">chensiyuan</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Rainbow over a Highland glen — <a href="https://commons.wikimedia.org/wiki/File:Glen_Coe_Rainbow.jpg" rel="noopener">Colin</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>The Seceda ridge rising above a sea of clouds — <a href="https://commons.wikimedia.org/wiki/File:Odles_da_Seceda_da_duman_tl_nibl_Gherd%C3%ABina.jpg" rel="noopener">Wolfgang Moroder</a>, Wikimedia Commons, CC BY-SA 3.0, resized</li>
-            <li>Preikestolen cliff above the Lysefjord — <a href="https://commons.wikimedia.org/wiki/File:Preikestolen-lysefjord-tunliweb.jpg" rel="noopener">Svein Magne Tunli</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>The Amalfi Coast from the Path of the Gods — <a href="https://commons.wikimedia.org/wiki/File:Sentiero_degli_Dei_15_Campania.jpg" rel="noopener">Wolfgang Moroder</a>, Wikimedia Commons, CC BY-SA 3.0, resized</li>
-            <li>The granite towers of Torres del Paine above their lake — <a href="https://commons.wikimedia.org/wiki/File:Towers_of_Paine_-_Torres_del_Paine_National_Park_13.jpg" rel="noopener">Thomas Fuhrmann</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Coloured rhyolite mountains at Landmannalaugar — <a href="https://commons.wikimedia.org/wiki/File:Laugavegur_Brennisteinsalda_2012.JPG" rel="noopener">Borvan53</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>The Eiger north face above the Grindelwald valley — <a href="https://commons.wikimedia.org/wiki/File:Wanderung_in_Grindelwald_03.jpg" rel="noopener">Chrisi1964</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Glaciers and granite spires of the Mont Blanc massif — <a href="https://commons.wikimedia.org/wiki/File:Glacier_du_Mont_Mallet_(Glacier_du_G%C3%A9ant)_%26_Mont_Blanc,_2010_July.jpg" rel="noopener">Ximonic, Simo Räsänen</a>, Wikimedia Commons, CC BY-SA 3.0, resized</li>
-            <li>Glacier below Aneto, the highest peak of the Pyrenees — <a href="https://commons.wikimedia.org/wiki/File:Aneto_from_Portillon_Superior_14-08-2013.JPG" rel="noopener">Valugi</a>, Wikimedia Commons, CC BY-SA 3.0, resized</li>
-            <li>The Grossglockner above the Pasterze glacier — <a href="https://commons.wikimedia.org/wiki/File:Grossglockner_-_Rakousko_-_panoramio.jpg" rel="noopener">Pavel Špindler</a>, Wikimedia Commons, CC BY 3.0, resized</li>
-            <li>Triglav rising above limestone ridges in the Julian Alps — <a href="https://commons.wikimedia.org/wiki/File:Triglav_(August_2024).jpg" rel="noopener">Viktar Palstsiuk</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Glacial lake and ridges in the Făgăraș Mountains — <a href="https://commons.wikimedia.org/wiki/File:B%C3%A2lea_Lake,_F%C4%83g%C4%83ra%C8%99_Mountains,_Romania_(48677752623).jpg" rel="noopener">xulescu_g</a>, Wikimedia Commons, CC BY-SA 2.0, resized</li>
-            <li>Everest lit by the last sun above the Khumbu — <a href="https://commons.wikimedia.org/wiki/File:View_of_Everest_Base_Camp_Trek.jpg" rel="noopener">Parashu98512</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>The snow-covered south face of Annapurna above autumn grassland — <a href="https://commons.wikimedia.org/wiki/File:Annapurna_Massif-5133.jpg" rel="noopener">Bijay Chaurasia</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Turquoise Ala-Kul lake in the Tian Shan — <a href="https://commons.wikimedia.org/wiki/File:Ala-K%C3%B6l.jpg" rel="noopener">Ondřej Žváček</a>, Wikimedia Commons, CC BY 2.5, resized</li>
-            <li>Moraine Lake below the Valley of the Ten Peaks — <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake-Banff_NP.JPG" rel="noopener">Tobias Alt, Tobi 87</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>El Capitan and Yosemite Valley from Tunnel View — <a href="https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg" rel="noopener">Diliff</a>, Wikimedia Commons, CC BY-SA 3.0, resized</li>
-            <li>Glaciated peaks above Laguna Parón in the Cordillera Blanca — <a href="https://commons.wikimedia.org/wiki/File:Laguna_Par%C3%B3n_(Cordillera_Blanca)_-_panoramio_(1).jpg" rel="noopener">TMbux</a>, Wikimedia Commons, CC BY-SA 3.0, resized</li>
-            <li>Kilimanjaro above a high camp — <a href="https://commons.wikimedia.org/wiki/File:Karanga_Camp_(4000m)_Kilimanjaro.jpg" rel="noopener">Phase9</a>, Wikimedia Commons, CC BY-SA 3.0, resized</li>
-            <li>Hikers below snowy peaks in the High Atlas — <a href="https://commons.wikimedia.org/wiki/File:Jebel_Toubkal_and_a_group_of_hikers.jpg" rel="noopener">Kurinurm</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>Aoraki / Mount Cook above a glacial valley — <a href="https://commons.wikimedia.org/wiki/File:Aoraki_-_Mt_Cook,_Aoraki_-_Mount_Cook_National_Park,_New_Zealand.jpg" rel="noopener">Michal Klajban</a>, Wikimedia Commons, CC BY-SA 4.0, resized</li>
-            <li>World map — <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> country outlines (via world-atlas), public domain</li>
-          </ul>
+          <ul id="credits"></ul>
         </details>
       </div>
     </footer>
   </main>
 
+  <!-- PHOTO VIEW -->
+  <dialog class="view" id="view" aria-labelledby="view-title" data-lenis-prevent>
+    <div class="view__media"><img id="view-img" alt=""></div>
+    <button class="bl-round view__close" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="view__body">
+      <div class="view__text">
+        <h2 id="view-title"></h2>
+        <p class="view__meta" id="view-meta"></p>
+        <p class="view__note" id="view-note"></p>
+        <p class="view__credit" id="view-credit"></p>
+      </div>
+      <div class="view__actions" id="view-actions"></div>
+    </div>
+  </dialog>
+
+  <!-- ADD / EDIT -->
+  <dialog class="edit" id="edit" aria-labelledby="edit-title" data-lenis-prevent>
+    <form id="edit-form" novalidate>
+      <div class="edit__head">
+        <h2 id="edit-title">Add to your list</h2>
+        <button class="bl-round" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="edit__cols">
+        <div class="edit__fields">
+          <label class="field">What do you want to do?
+            <input name="title" type="text" maxlength="90" autocomplete="off" aria-describedby="title-error">
+          </label>
+          <p class="field__error" id="title-error" role="alert"></p>
+          <label class="field">Where <span>optional</span>
+            <input name="place" type="text" maxlength="70" autocomplete="off">
+          </label>
+          <label class="field">When <span>optional</span>
+            <input name="when" type="text" maxlength="50" autocomplete="off" placeholder="Summer 2028">
+          </label>
+          <label class="field">Note <span>optional</span>
+            <textarea name="note" rows="3" maxlength="400"></textarea>
+          </label>
+        </div>
+        <div class="edit__photo">
+          <div class="edit__preview"><img id="edit-preview" alt="Chosen photo"><p id="edit-preview-empty">No photo chosen yet</p></div>
+          <div class="edit__find">
+            <label class="bl-btn bl-btn--small edit__upload">Upload a photo<input id="photo-file" type="file" accept="image/*"></label>
+            <button class="bl-btn bl-btn--small" type="button" id="photo-paste">Paste a photo</button>
+          </div>
+          <p class="edit__status" id="photo-status" role="status">You can also copy a picture anywhere and press Ctrl+V (Cmd+V on a Mac) here.</p>
+        </div>
+      </div>
+      <div class="edit__foot">
+        <button class="bl-btn" type="button" data-close>Cancel</button>
+        <button class="bl-btn bl-btn--solid" type="submit" id="edit-save">Add to my list</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="js/nav.js" defer></script>
+  <script src="js/suggestions.js" defer></script>
+  <script src="js/bucket-store.js" defer></script>
+  <script src="js/bucket.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/hike-data.js" defer></script>
-  <script src="js/hike-photos.js" defer></script>
-  <script src="js/hike-core.js" defer></script>
-  <script src="js/hike-finder.js" defer></script>
-  <script src="js/destination-photos.js" defer></script>
-  <script src="js/destinations-data.js" defer></script>
-  <script src="js/world-map.js" defer></script>
 </body>
 </html>
